@@ -107,6 +107,15 @@ def test_breaks_for_unhashable_values() -> None:
         reverse_multimapping(cc.MyFrozenset, mapping)  # type: ignore[arg-type, type-var]
 
 
+def test_roundtrip_loses_empty_iterables() -> None:
+    start = {1: set(), 2: {13}}
+
+    reversed_ = reverse_multimapping(set, start)
+    roundtripped = reverse_multimapping(set, reversed_)
+
+    assert roundtripped == {2: {13}}
+
+
 @given(
     clct_t=hu.valid_hashing_collections().filter(
         lambda clct_t: not issubclass(clct_t, Counter)
