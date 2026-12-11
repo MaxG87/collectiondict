@@ -96,8 +96,8 @@ Usage using `frozenset` and a cast to have the best type inference:
     >>> reverse_multimapping(clct, {1: [13, 37], 2: [13, 42], 3: [42]})
     {13: frozenset({1, 2}), 37: frozenset({1}), 42: frozenset({2, 3})}
 
-Since `reverse_multimapping` is its own inverse, there is also a nice roundtrip
-behaviour:
+Since `reverse_multimapping` preserves associations in both directions, there is
+also a nice roundtrip behaviour for mappings without empty iterables:
 
     >>> import typing as t
     >>> from collectiondict import reverse_multimapping
