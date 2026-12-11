@@ -145,19 +145,13 @@ def _collectiondict_for_frozensets(
     clct: t.Type[frozenset[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, frozenset[_HashableValueT]]:
-    # TODO: One could cosider to create collectiondict of `set` first and to
-    # transform all sets to frozensets later on. That would require some
-    # justification, e.g. benchmarks.
-    ret: dict[_KeyT, frozenset[_HashableValueT]] = {}
+    ret: dict[_KeyT, set[_HashableValueT]] = {}
     for key, val in iterable:
         try:
-            fs = ret[key]
-            if val not in fs:
-                new_fs = fs.union([val])
-                ret[key] = new_fs if clct == frozenset else clct(new_fs)
+            ret[key].add(val)
         except KeyError:
-            ret[key] = clct([val])
-    return ret
+            ret[key] = {val}
+    return {key: clct(values) for key, values in ret.items()}
 
 
 def _collectiondict_for_tuple(
