@@ -158,14 +158,10 @@ def _collectiondict_for_tuple(
     clct: t.Type[tuple[_ValueT, ...]],
     iterable: t.Iterable[tuple[_KeyT, _ValueT]],
 ) -> dict[_KeyT, tuple[_ValueT, ...]]:
-    # TODO: One could cosider to create collectiondict of `list` first and to
-    # transform all lists to tuples later on. That would require some
-    # justification, e.g. benchmarks.
-    ret: dict[_KeyT, tuple[_ValueT, ...]] = {}
+    ret: dict[_KeyT, list[_ValueT]] = {}
     for key, val in iterable:
         try:
-            tup = ret[key]
-            ret[key] = clct([*tup, val])
+            ret[key].append(val)
         except KeyError:
-            ret[key] = clct([val])
-    return ret
+            ret[key] = [val]
+    return {key: clct(values) for key, values in ret.items()}
