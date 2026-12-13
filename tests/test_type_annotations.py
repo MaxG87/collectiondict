@@ -1,17 +1,9 @@
-import sys
 import typing as t
 from collections import Counter
+from typing import assert_type
 
 from collectiondict import collectiondict
 from tests import custom_classes as cc
-
-if sys.version_info >= (3, 11):
-    from typing import assert_type
-else:
-    _T = t.TypeVar("_T")
-
-    def assert_type(val: _T, type_: t.Any) -> _T:
-        return val
 
 
 def test_type_inference_for_list() -> None:
