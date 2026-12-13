@@ -45,7 +45,7 @@ Usage using `frozenset` and a cast to have the best type inference:
 
     >>> import typing as t
     >>> from collectiondict import collectiondict
-    >>> clct = t.cast(t.Type[frozenset[int]], frozenset)
+    >>> clct = t.cast(type[frozenset[int]], frozenset)
     >>> collectiondict(clct, [("a", 1), ("b", 2), ("a", 3)])
     {'a': frozenset({1, 3}), 'b': frozenset({2})}
 
@@ -72,7 +72,7 @@ Usage using `frozenset` and a cast to have the best type inference:
 
     >>> import typing as t
     >>> from collectiondict import reverse_mapping
-    >>> clct = t.cast(t.Type[frozenset[int]], frozenset)
+    >>> clct = t.cast(type[frozenset[int]], frozenset)
     >>> reverse_mapping(clct, {1: "foobar", 2: "blablubb", 3: "foobar"})
     {'foobar': frozenset({1, 3}), 'blablubb': frozenset({2})}
 
@@ -92,7 +92,7 @@ Usage using `frozenset` and a cast to have the best type inference:
 
     >>> import typing as t
     >>> from collectiondict import reverse_multimapping
-    >>> clct = t.cast(t.Type[frozenset[int]], frozenset)
+    >>> clct = t.cast(type[frozenset[int]], frozenset)
     >>> reverse_multimapping(clct, {1: [13, 37], 2: [13, 42], 3: [42]})
     {13: frozenset({1, 2}), 37: frozenset({1}), 42: frozenset({2, 3})}
 

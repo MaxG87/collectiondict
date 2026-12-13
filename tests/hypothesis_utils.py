@@ -13,7 +13,7 @@ def valid_streams() -> st.SearchStrategy[list[tuple[_KeyT, _ValueT]]]:
     return st.lists(st.tuples(st.integers(), st.integers()))
 
 
-def valid_collections() -> st.SearchStrategy[t.Type[t.Any]]:
+def valid_collections() -> st.SearchStrategy[type[t.Any]]:
     return st.sampled_from(
         [
             list,
@@ -30,17 +30,17 @@ def valid_collections() -> st.SearchStrategy[t.Type[t.Any]]:
     )
 
 
-def valid_ordered_collections() -> st.SearchStrategy[t.Type[t.Any]]:
+def valid_ordered_collections() -> st.SearchStrategy[type[t.Any]]:
     return st.sampled_from([list, tuple, cc.MyList, cc.MyTuple])
 
 
-def valid_hashing_collections() -> st.SearchStrategy[t.Type[t.Any]]:
+def valid_hashing_collections() -> st.SearchStrategy[type[t.Any]]:
     return st.sampled_from(
         [set, frozenset, cc.MyFrozenset, cc.MySet, cc.MyCounter, Counter]
     )
 
 
-def generic_aliases() -> st.SearchStrategy[t.Type[t.Any]]:
+def generic_aliases() -> st.SearchStrategy[type[t.Any]]:
     return st.sampled_from(
         [
             list[bool],

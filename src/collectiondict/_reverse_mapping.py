@@ -15,42 +15,42 @@ _HashableValueT = t.TypeVar("_HashableValueT", bound=t.Hashable)
 
 @t.overload
 def reverse_mapping(  # pragma: nocover
-    clct: t.Type[Counter[_KeyT]],
+    clct: type[Counter[_KeyT]],
     mapping: t.Mapping[_KeyT, _HashableValueT],
 ) -> dict[_HashableValueT, Counter[_KeyT]]: ...
 
 
 @t.overload
 def reverse_mapping(  # pragma: nocover
-    clct: t.Type[frozenset[_KeyT]], mapping: t.Mapping[_KeyT, _HashableValueT]
+    clct: type[frozenset[_KeyT]], mapping: t.Mapping[_KeyT, _HashableValueT]
 ) -> dict[_HashableValueT, frozenset[_KeyT]]: ...
 
 
 @t.overload
 def reverse_mapping(  # pragma: nocover
-    clct: t.Type[list[_KeyT]], mapping: t.Mapping[_KeyT, _HashableValueT]
+    clct: type[list[_KeyT]], mapping: t.Mapping[_KeyT, _HashableValueT]
 ) -> dict[_HashableValueT, list[_KeyT]]: ...
 
 
 @t.overload
 def reverse_mapping(  # pragma: nocover
-    clct: t.Type[tuple[_KeyT, ...]], mapping: t.Mapping[_KeyT, _HashableValueT]
+    clct: type[tuple[_KeyT, ...]], mapping: t.Mapping[_KeyT, _HashableValueT]
 ) -> dict[_HashableValueT, tuple[_KeyT, ...]]: ...
 
 
 @t.overload
 def reverse_mapping(  # pragma: nocover
-    clct: t.Type[set[_KeyT]], mapping: t.Mapping[_KeyT, _HashableValueT]
+    clct: type[set[_KeyT]], mapping: t.Mapping[_KeyT, _HashableValueT]
 ) -> dict[_HashableValueT, set[_KeyT]]: ...
 
 
 def reverse_mapping(
     clct: t.Union[
-        t.Type[Counter[_KeyT]],
-        t.Type[frozenset[_KeyT]],
-        t.Type[list[_KeyT]],
-        t.Type[set[_KeyT]],
-        t.Type[tuple[_KeyT, ...]],
+        type[Counter[_KeyT]],
+        type[frozenset[_KeyT]],
+        type[list[_KeyT]],
+        type[set[_KeyT]],
+        type[tuple[_KeyT, ...]],
     ],
     mapping: t.Mapping[_KeyT, _HashableValueT],
 ) -> t.Union[
@@ -75,7 +75,7 @@ def reverse_mapping(
 
     Usage using `frozenset` and a cast to have the best type inference:
     >>> import typing as t
-    >>> clct = t.cast(t.Type[frozenset[int]], frozenset)
+    >>> clct = t.cast(type[frozenset[int]], frozenset)
     >>> reverse_mapping(clct, {1: "foobar", 2: "blablubb", 3: "foobar"})
     {'foobar': frozenset({1, 3}), 'blablubb': frozenset({2})}
     """

@@ -21,10 +21,10 @@ def valid_mappings() -> st.SearchStrategy[dict[int, list[int]]]:
 def test_reverse_multimapping_for_ordered_collections(
     mapping: dict[int, list[int]],
     clct: t.Union[
-        t.Type[cc.MyList[int]],
-        t.Type[cc.MyTuple[int]],
-        t.Type[list[int]],
-        t.Type[tuple[int, ...]],
+        type[cc.MyList[int]],
+        type[cc.MyTuple[int]],
+        type[list[int]],
+        type[tuple[int, ...]],
     ],
 ) -> None:
     result = reverse_multimapping(clct, mapping)
@@ -51,12 +51,12 @@ def test_reverse_multimapping_for_ordered_collections(
 def test_reverse_multimapping_for_reordering_robust_collections(
     mapping: dict[int, list[int]],
     clct: t.Union[
-        t.Type[Counter[int]],
-        t.Type[cc.MyCounter[int]],
-        t.Type[cc.MyFrozenset[int]],
-        t.Type[cc.MySet[int]],
-        t.Type[frozenset[int]],
-        t.Type[set[int]],
+        type[Counter[int]],
+        type[cc.MyCounter[int]],
+        type[cc.MyFrozenset[int]],
+        type[cc.MySet[int]],
+        type[frozenset[int]],
+        type[set[int]],
     ],
 ) -> None:
     result = reverse_multimapping(clct, mapping)
@@ -78,7 +78,7 @@ def test_reverse_multimapping_for_reordering_robust_collections(
     invalid_clct=st.sampled_from([dict, deque]),
 )
 def test_breaks_for_invalid_collections(
-    mapping: dict[int, list[int]], invalid_clct: t.Type[t.Any]
+    mapping: dict[int, list[int]], invalid_clct: type[t.Any]
 ) -> None:
     with pytest.raises(AssertionError):
         reverse_multimapping(invalid_clct, mapping)
@@ -89,7 +89,7 @@ def test_breaks_for_invalid_collections(
     invalid_clct=hu.generic_aliases(),
 )
 def test_breaks_for_generic_aliases(
-    mapping: dict[int, list[int]], invalid_clct: t.Type[t.Any]
+    mapping: dict[int, list[int]], invalid_clct: type[t.Any]
 ) -> None:
     with pytest.raises((AssertionError, TypeError)):
         reverse_multimapping(invalid_clct, mapping)
@@ -115,10 +115,10 @@ def test_breaks_for_unhashable_values() -> None:
 )
 def test_roundtrip_with_reordering_robust_collections(
     clct_t: t.Union[
-        t.Type[cc.MyFrozenset[t.Any]],
-        t.Type[cc.MySet[t.Any]],
-        t.Type[frozenset[t.Any]],
-        t.Type[set[t.Any]],
+        type[cc.MyFrozenset[t.Any]],
+        type[cc.MySet[t.Any]],
+        type[frozenset[t.Any]],
+        type[set[t.Any]],
     ],
     mapping: dict[int, list[int]],
 ) -> None:

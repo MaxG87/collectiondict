@@ -13,44 +13,44 @@ _HashableValueT = t.TypeVar("_HashableValueT", bound=t.Hashable)
 
 @t.overload
 def collectiondict(  # pragma: nocover
-    clct: t.Type[Counter[_HashableValueT]],
+    clct: type[Counter[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, Counter[_HashableValueT]]: ...
 
 
 @t.overload
 def collectiondict(  # pragma: nocover
-    clct: t.Type[list[_ValueT]], iterable: t.Iterable[tuple[_KeyT, _ValueT]]
+    clct: type[list[_ValueT]], iterable: t.Iterable[tuple[_KeyT, _ValueT]]
 ) -> dict[_KeyT, list[_ValueT]]: ...
 
 
 @t.overload
 def collectiondict(  # pragma: nocover
-    clct: t.Type[set[_HashableValueT]],
+    clct: type[set[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, set[_HashableValueT]]: ...
 
 
 @t.overload
 def collectiondict(  # pragma: nocover
-    clct: t.Type[frozenset[_HashableValueT]],
+    clct: type[frozenset[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, frozenset[_HashableValueT]]: ...
 
 
 @t.overload
 def collectiondict(  # pragma: nocover
-    clct: t.Type[tuple[_ValueT, ...]], iterable: t.Iterable[tuple[_KeyT, _ValueT]]
+    clct: type[tuple[_ValueT, ...]], iterable: t.Iterable[tuple[_KeyT, _ValueT]]
 ) -> dict[_KeyT, tuple[_ValueT, ...]]: ...
 
 
 def collectiondict(
     clct: t.Union[
-        t.Type[Counter[_ValueT]],
-        t.Type[list[_ValueT]],
-        t.Type[set[_ValueT]],
-        t.Type[frozenset[_ValueT]],
-        t.Type[tuple[_ValueT, ...]],
+        type[Counter[_ValueT]],
+        type[list[_ValueT]],
+        type[set[_ValueT]],
+        type[frozenset[_ValueT]],
+        type[tuple[_ValueT, ...]],
     ],
     iterable: t.Iterable[tuple[_KeyT, _ValueT]],
 ) -> t.Union[
@@ -76,7 +76,7 @@ def collectiondict(
 
     Usage using `frozenset` and a cast to have the best type inference:
     >>> import typing as t
-    >>> clct = t.cast(t.Type[frozenset[int]], frozenset)
+    >>> clct = t.cast(type[frozenset[int]], frozenset)
     >>> collectiondict(clct, [("a", 1), ("b", 2), ("a", 3)])
     {'a': frozenset({1, 3}), 'b': frozenset({2})}
 
@@ -103,7 +103,7 @@ def collectiondict(
 
 
 def _collectiondict_for_counter(
-    clct: t.Type[Counter[_HashableValueT]],
+    clct: type[Counter[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, Counter[_HashableValueT]]:
     ret: dict[_KeyT, Counter[_HashableValueT]] = {}
@@ -116,7 +116,7 @@ def _collectiondict_for_counter(
 
 
 def _collectiondict_for_lists(
-    clct: t.Type[list[_ValueT]],
+    clct: type[list[_ValueT]],
     iterable: t.Iterable[tuple[_KeyT, _ValueT]],
 ) -> dict[_KeyT, list[_ValueT]]:
     ret: dict[_KeyT, list[_ValueT]] = {}
@@ -129,7 +129,7 @@ def _collectiondict_for_lists(
 
 
 def _collectiondict_for_sets(
-    clct: t.Type[set[_HashableValueT]],
+    clct: type[set[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, set[_HashableValueT]]:
     ret: dict[_KeyT, set[_HashableValueT]] = {}
@@ -142,7 +142,7 @@ def _collectiondict_for_sets(
 
 
 def _collectiondict_for_frozensets(
-    clct: t.Type[frozenset[_HashableValueT]],
+    clct: type[frozenset[_HashableValueT]],
     iterable: t.Iterable[tuple[_KeyT, _HashableValueT]],
 ) -> dict[_KeyT, frozenset[_HashableValueT]]:
     # TODO: One could cosider to create collectiondict of `set` first and to
@@ -161,7 +161,7 @@ def _collectiondict_for_frozensets(
 
 
 def _collectiondict_for_tuple(
-    clct: t.Type[tuple[_ValueT, ...]],
+    clct: type[tuple[_ValueT, ...]],
     iterable: t.Iterable[tuple[_KeyT, _ValueT]],
 ) -> dict[_KeyT, tuple[_ValueT, ...]]:
     # TODO: One could cosider to create collectiondict of `list` first and to

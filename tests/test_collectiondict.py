@@ -21,11 +21,11 @@ _ValueT = t.TypeVar("_ValueT")
 def test_dict_to_one_element_collections(
     ref_dict: dict[_KeyT, _ValueT],
     clct: t.Union[
-        t.Type[Counter[_ValueT]],
-        t.Type[frozenset[_ValueT]],
-        t.Type[list[_ValueT]],
-        t.Type[set[_ValueT]],
-        t.Type[tuple[_ValueT, ...]],
+        type[Counter[_ValueT]],
+        type[frozenset[_ValueT]],
+        type[list[_ValueT]],
+        type[set[_ValueT]],
+        type[tuple[_ValueT, ...]],
     ],
 ) -> None:
     expected = [(key, clct([val])) for key, val in ref_dict.items()]
@@ -39,10 +39,10 @@ def test_dict_to_one_element_collections(
 )
 def test_to_collectiondict_for_lists(
     clct_t: t.Union[
-        t.Type[cc.MyList[_ValueT]],
-        t.Type[cc.MyTuple[_ValueT]],
-        t.Type[list[_ValueT]],
-        t.Type[tuple[_ValueT, ...]],
+        type[cc.MyList[_ValueT]],
+        type[cc.MyTuple[_ValueT]],
+        type[list[_ValueT]],
+        type[tuple[_ValueT, ...]],
     ],
     stream: list[tuple[_KeyT, _ValueT]],
 ) -> None:
@@ -74,12 +74,12 @@ def test_to_collectiondict_for_lists(
 )
 def test_to_collectiondict_for_reordering_robust_collections(
     clct_t: t.Union[
-        t.Type[Counter[_ValueT]],
-        t.Type[cc.MyCounter[_ValueT]],
-        t.Type[cc.MyFrozenset[_ValueT]],
-        t.Type[cc.MySet[_ValueT]],
-        t.Type[frozenset[_ValueT]],
-        t.Type[set[_ValueT]],
+        type[Counter[_ValueT]],
+        type[cc.MyCounter[_ValueT]],
+        type[cc.MyFrozenset[_ValueT]],
+        type[cc.MySet[_ValueT]],
+        type[frozenset[_ValueT]],
+        type[set[_ValueT]],
     ],
     stream: list[tuple[_KeyT, _ValueT]],
 ) -> None:
@@ -106,7 +106,7 @@ def test_to_collectiondict_for_reordering_robust_collections(
     invalid_clct=st.sampled_from([dict, deque]),
 )
 def test_breaks_for_invalid_collections(
-    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: t.Type[t.Any]
+    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: type[t.Any]
 ) -> None:
     with pytest.raises(AssertionError):
         collectiondict(invalid_clct, stream)
@@ -117,7 +117,7 @@ def test_breaks_for_invalid_collections(
     invalid_clct=hu.generic_aliases(),
 )
 def test_breaks_for_generic_aliases(
-    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: t.Type[t.Any]
+    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: type[t.Any]
 ) -> None:
     with pytest.raises((AssertionError, TypeError)):
         collectiondict(invalid_clct, stream)
