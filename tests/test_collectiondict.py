@@ -20,13 +20,13 @@ _ValueT = t.TypeVar("_ValueT")
 )
 def test_dict_to_one_element_collections(
     ref_dict: dict[_KeyT, _ValueT],
-    clct: t.Union[
-        type[Counter[_ValueT]],
-        type[frozenset[_ValueT]],
-        type[list[_ValueT]],
-        type[set[_ValueT]],
-        type[tuple[_ValueT, ...]],
-    ],
+    clct: (
+        type[Counter[_ValueT]]
+        | type[frozenset[_ValueT]]
+        | type[list[_ValueT]]
+        | type[set[_ValueT]]
+        | type[tuple[_ValueT, ...]]
+    ),
 ) -> None:
     expected = [(key, clct([val])) for key, val in ref_dict.items()]
     result = list(collectiondict(clct, ref_dict.items()).items())
@@ -38,12 +38,12 @@ def test_dict_to_one_element_collections(
     stream=hu.valid_streams(),
 )
 def test_to_collectiondict_for_lists(
-    clct_t: t.Union[
-        type[cc.MyList[_ValueT]],
-        type[cc.MyTuple[_ValueT]],
-        type[list[_ValueT]],
-        type[tuple[_ValueT, ...]],
-    ],
+    clct_t: (
+        type[cc.MyList[_ValueT]]
+        | type[cc.MyTuple[_ValueT]]
+        | type[list[_ValueT]]
+        | type[tuple[_ValueT, ...]]
+    ),
     stream: list[tuple[_KeyT, _ValueT]],
 ) -> None:
     # This uses a very naive implementation to generate the expected result.
@@ -73,14 +73,14 @@ def test_to_collectiondict_for_lists(
     stream=hu.valid_streams(),
 )
 def test_to_collectiondict_for_reordering_robust_collections(
-    clct_t: t.Union[
-        type[Counter[_ValueT]],
-        type[cc.MyCounter[_ValueT]],
-        type[cc.MyFrozenset[_ValueT]],
-        type[cc.MySet[_ValueT]],
-        type[frozenset[_ValueT]],
-        type[set[_ValueT]],
-    ],
+    clct_t: (
+        type[Counter[_ValueT]]
+        | type[cc.MyCounter[_ValueT]]
+        | type[cc.MyFrozenset[_ValueT]]
+        | type[cc.MySet[_ValueT]]
+        | type[frozenset[_ValueT]]
+        | type[set[_ValueT]]
+    ),
     stream: list[tuple[_KeyT, _ValueT]],
 ) -> None:
     # This uses a very naive implementation to generate the expected result.

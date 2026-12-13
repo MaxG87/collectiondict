@@ -45,21 +45,21 @@ def collectiondict(  # pragma: nocover
 
 
 def collectiondict(
-    clct: t.Union[
-        type[Counter[_ValueT]],
-        type[list[_ValueT]],
-        type[set[_ValueT]],
-        type[frozenset[_ValueT]],
-        type[tuple[_ValueT, ...]],
-    ],
+    clct: (
+        type[Counter[_ValueT]]
+        | type[list[_ValueT]]
+        | type[set[_ValueT]]
+        | type[frozenset[_ValueT]]
+        | type[tuple[_ValueT, ...]]
+    ),
     iterable: t.Iterable[tuple[_KeyT, _ValueT]],
-) -> t.Union[
-    dict[_KeyT, Counter[_ValueT]],
-    dict[_KeyT, list[_ValueT]],
-    dict[_KeyT, set[_ValueT]],
-    dict[_KeyT, frozenset[_ValueT]],
-    dict[_KeyT, tuple[_ValueT, ...]],
-]:
+) -> (
+    dict[_KeyT, Counter[_ValueT]]
+    | dict[_KeyT, list[_ValueT]]
+    | dict[_KeyT, set[_ValueT]]
+    | dict[_KeyT, frozenset[_ValueT]]
+    | dict[_KeyT, tuple[_ValueT, ...]]
+):
     """
     Create dictionaries that collect values into collections
 

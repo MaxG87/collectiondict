@@ -47,21 +47,21 @@ def reverse_multimapping(  # pragma: nocover
 
 
 def reverse_multimapping(
-    clct: t.Union[
-        type[Counter[_KeyT]],
-        type[frozenset[_KeyT]],
-        type[list[_KeyT]],
-        type[set[_KeyT]],
-        type[tuple[_KeyT, ...]],
-    ],
+    clct: (
+        type[Counter[_KeyT]]
+        | type[frozenset[_KeyT]]
+        | type[list[_KeyT]]
+        | type[set[_KeyT]]
+        | type[tuple[_KeyT, ...]]
+    ),
     mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]],
-) -> t.Union[
-    dict[_HashableValueT, Counter[_KeyT]],
-    dict[_HashableValueT, frozenset[_KeyT]],
-    dict[_HashableValueT, list[_KeyT]],
-    dict[_HashableValueT, set[_KeyT]],
-    dict[_HashableValueT, tuple[_KeyT, ...]],
-]:
+) -> (
+    dict[_HashableValueT, Counter[_KeyT]]
+    | dict[_HashableValueT, frozenset[_KeyT]]
+    | dict[_HashableValueT, list[_KeyT]]
+    | dict[_HashableValueT, set[_KeyT]]
+    | dict[_HashableValueT, tuple[_KeyT, ...]]
+):
     """
     Reverse multimapping to map from values to keys
 

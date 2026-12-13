@@ -20,12 +20,12 @@ def valid_mappings() -> st.SearchStrategy[dict[int, list[int]]]:
 @given(mapping=valid_mappings(), clct=hu.valid_ordered_collections())
 def test_reverse_multimapping_for_ordered_collections(
     mapping: dict[int, list[int]],
-    clct: t.Union[
-        type[cc.MyList[int]],
-        type[cc.MyTuple[int]],
-        type[list[int]],
-        type[tuple[int, ...]],
-    ],
+    clct: (
+        type[cc.MyList[int]]
+        | type[cc.MyTuple[int]]
+        | type[list[int]]
+        | type[tuple[int, ...]]
+    ),
 ) -> None:
     result = reverse_multimapping(clct, mapping)
     grouped = groupby(
@@ -50,14 +50,14 @@ def test_reverse_multimapping_for_ordered_collections(
 @given(mapping=valid_mappings(), clct=hu.valid_hashing_collections())
 def test_reverse_multimapping_for_reordering_robust_collections(
     mapping: dict[int, list[int]],
-    clct: t.Union[
-        type[Counter[int]],
-        type[cc.MyCounter[int]],
-        type[cc.MyFrozenset[int]],
-        type[cc.MySet[int]],
-        type[frozenset[int]],
-        type[set[int]],
-    ],
+    clct: (
+        type[Counter[int]]
+        | type[cc.MyCounter[int]]
+        | type[cc.MyFrozenset[int]]
+        | type[cc.MySet[int]]
+        | type[frozenset[int]]
+        | type[set[int]]
+    ),
 ) -> None:
     result = reverse_multimapping(clct, mapping)
     grouped = groupby(
@@ -114,12 +114,12 @@ def test_breaks_for_unhashable_values() -> None:
     mapping=valid_mappings(),
 )
 def test_roundtrip_with_reordering_robust_collections(
-    clct_t: t.Union[
-        type[cc.MyFrozenset[t.Any]],
-        type[cc.MySet[t.Any]],
-        type[frozenset[t.Any]],
-        type[set[t.Any]],
-    ],
+    clct_t: (
+        type[cc.MyFrozenset[t.Any]]
+        | type[cc.MySet[t.Any]]
+        | type[frozenset[t.Any]]
+        | type[set[t.Any]]
+    ),
     mapping: dict[int, list[int]],
 ) -> None:
     start = reverse_multimapping(clct_t, mapping)
