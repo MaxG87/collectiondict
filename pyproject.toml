@@ -20,13 +20,13 @@ Changelog = "https://github.com/MaxG87/collectiondict/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
-    "hypothesis>=6.125.3",
-    "mypy>=1.15.0",
-    "pdbpp>=0.10.3",
-    "pytest>=8.3.4",
-    "pytest-cov>=6.0.0",
-    "pytest-xdist>=3.6.1",
-    "ruff>=0.9.6",
+    "hypothesis>=6.173.2",
+    "mypy>=2.4.1",
+    "pdbpp>=0.12.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.7",
 ]
 
 [tool.mypy]
