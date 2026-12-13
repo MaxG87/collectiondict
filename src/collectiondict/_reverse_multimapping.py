@@ -15,53 +15,53 @@ _HashableValueT = t.TypeVar("_HashableValueT", bound=t.Hashable)
 
 @t.overload
 def reverse_multimapping(  # pragma: nocover
-    clct: t.Type[Counter[_KeyT]],
+    clct: type[Counter[_KeyT]],
     mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]],
 ) -> dict[_HashableValueT, Counter[_KeyT]]: ...
 
 
 @t.overload
 def reverse_multimapping(  # pragma: nocover
-    clct: t.Type[frozenset[_KeyT]],
+    clct: type[frozenset[_KeyT]],
     mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]],
 ) -> dict[_HashableValueT, frozenset[_KeyT]]: ...
 
 
 @t.overload
 def reverse_multimapping(  # pragma: nocover
-    clct: t.Type[list[_KeyT]], mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]]
+    clct: type[list[_KeyT]], mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]]
 ) -> dict[_HashableValueT, list[_KeyT]]: ...
 
 
 @t.overload
 def reverse_multimapping(  # pragma: nocover
-    clct: t.Type[tuple[_KeyT, ...]],
+    clct: type[tuple[_KeyT, ...]],
     mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]],
 ) -> dict[_HashableValueT, tuple[_KeyT, ...]]: ...
 
 
 @t.overload
 def reverse_multimapping(  # pragma: nocover
-    clct: t.Type[set[_KeyT]], mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]]
+    clct: type[set[_KeyT]], mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]]
 ) -> dict[_HashableValueT, set[_KeyT]]: ...
 
 
 def reverse_multimapping(
-    clct: t.Union[
-        t.Type[Counter[_KeyT]],
-        t.Type[frozenset[_KeyT]],
-        t.Type[list[_KeyT]],
-        t.Type[set[_KeyT]],
-        t.Type[tuple[_KeyT, ...]],
-    ],
+    clct: (
+        type[Counter[_KeyT]]
+        | type[frozenset[_KeyT]]
+        | type[list[_KeyT]]
+        | type[set[_KeyT]]
+        | type[tuple[_KeyT, ...]]
+    ),
     mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]],
-) -> t.Union[
-    dict[_HashableValueT, Counter[_KeyT]],
-    dict[_HashableValueT, frozenset[_KeyT]],
-    dict[_HashableValueT, list[_KeyT]],
-    dict[_HashableValueT, set[_KeyT]],
-    dict[_HashableValueT, tuple[_KeyT, ...]],
-]:
+) -> (
+    dict[_HashableValueT, Counter[_KeyT]]
+    | dict[_HashableValueT, frozenset[_KeyT]]
+    | dict[_HashableValueT, list[_KeyT]]
+    | dict[_HashableValueT, set[_KeyT]]
+    | dict[_HashableValueT, tuple[_KeyT, ...]]
+):
     """
     Reverse multimapping to map from values to keys
 
@@ -77,7 +77,7 @@ def reverse_multimapping(
 
     Usage using `frozenset` and a cast to have the best type inference:
     >>> import typing as t
-    >>> clct = t.cast(t.Type[frozenset[int]], frozenset)
+    >>> clct = t.cast(type[frozenset[int]], frozenset)
     >>> reverse_multimapping(clct, {1: [13, 37], 2: [13, 42], 3: [42]})
     {13: frozenset({1, 2}), 37: frozenset({1}), 42: frozenset({2, 3})}
     """

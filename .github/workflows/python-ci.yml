@@ -8,12 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
-        run: pipx install 'uv==0.5.31'
+        run: pipx install 'uv==0.13.13'
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v4
         with:
@@ -21,12 +21,12 @@ jobs:
       - name: Install dependencies
         run: |
           uv sync
-      - name: Check formatting with black
+      - name: Check formatting with ruff format
         run: |
-          uv run black --check .
+          uv run ruff format --check
       - name: Check import ordering with ruff
         run: |
-          uv run ruff check --output-format=github --select I .
+          uv run ruff check --output-format=github --select I
       - name: Check static typing with mypy
         run: uv run mypy .
       - name: Lint with ruff
