@@ -14,6 +14,58 @@ _KeyT = t.TypeVar("_KeyT", bound=t.Hashable)
 _ValueT = t.TypeVar("_ValueT")
 
 
+class KeyErrorList(list[int]):
+    def append(self, item: int) -> None:
+        raise KeyError("append failed")
+
+
+class KeyErrorSet(set[int]):
+    def add(self, element: int) -> None:
+        raise KeyError("add failed")
+
+
+class KeyErrorCounter(Counter[int]):
+    def __getitem__(self, key: int) -> int:
+        raise KeyError("counter lookup failed")
+
+
+@pytest.mark.parametrize("clct", [KeyErrorList, KeyErrorSet, KeyErrorCounter])
+def test_collection_update_keyerror_propagates(
+    clct: type[list[int]] | type[set[int]] | type[Counter[int]],
+) -> None:
+    with pytest.raises(KeyError, match="failed"):
+        collectiondict(clct, [("key", 1), ("key", 2)])
+
+
+def test_frozenset_value_hash_keyerror_propagates() -> None:
+    class BadHash:
+        failed = False
+
+        def __hash__(self) -> int:
+            if not self.failed:
+                self.failed = True
+                raise KeyError("hash failed")
+            return 0
+
+    with pytest.raises(KeyError, match="hash failed"):
+        collectiondict(frozenset, [("key", 1), ("key", BadHash())])
+
+
+@pytest.mark.parametrize("clct", [list, set, Counter, tuple, frozenset])
+def test_key_hash_keyerror_propagates(clct: type[t.Any]) -> None:
+    class BadHash:
+        failed = False
+
+        def __hash__(self) -> int:
+            if not self.failed:
+                self.failed = True
+                raise KeyError("key hash failed")
+            return 0
+
+    with pytest.raises(KeyError, match="key hash failed"):
+        collectiondict(clct, [(BadHash(), 1)])
+
+
 @given(
     ref_dict=st.dictionaries(st.integers(), st.integers()),
     clct=hu.valid_collections(),
