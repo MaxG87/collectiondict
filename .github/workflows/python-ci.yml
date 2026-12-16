@@ -20,21 +20,21 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
         run: |
-          uv sync
+          uv sync --locked
       - name: Check formatting with ruff format
         run: |
-          uv run ruff format --check
+          uv run --locked ruff format --check
       - name: Check import ordering with ruff
         run: |
-          uv run ruff check --output-format=github --select I
+          uv run --locked ruff check --output-format=github --select I
       - name: Check static typing with mypy
-        run: uv run mypy .
+        run: uv run --locked mypy .
       - name: Lint with ruff
         run: |
-          uv run ruff check --output-format=github .
+          uv run --locked ruff check --output-format=github .
       - name: Test with pytest
         run: |
-          uv run pytest --junitxml=junit/test-results.xml --cov-report=xml --cov-report=html
+          uv run --locked pytest --junitxml=junit/test-results.xml --cov-report=xml --cov-report=html
 
   check:
     if: always()
