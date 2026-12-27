@@ -1,5 +1,6 @@
 import typing as t
 from collections import Counter, deque
+from dataclasses import dataclass, field
 from itertools import groupby
 
 import pytest
@@ -12,6 +13,19 @@ from tests import hypothesis_utils as hu
 
 _KeyT = t.TypeVar("_KeyT", bound=t.Hashable)
 _ValueT = t.TypeVar("_ValueT")
+
+
+@dataclass()
+class BadHash:
+    message: str
+    value: int = 0
+    failed: bool = field(init=False, default=False, repr=False)
+
+    def __hash__(self) -> int:
+        if not self.failed:
+            self.failed = True
+            raise KeyError(self.message)
+        return self.value
 
 
 class KeyErrorList(list[int]):
@@ -38,32 +52,16 @@ def test_collection_update_keyerror_propagates(
 
 
 def test_frozenset_value_hash_keyerror_propagates() -> None:
-    class BadHash:
-        failed = False
-
-        def __hash__(self) -> int:
-            if not self.failed:
-                self.failed = True
-                raise KeyError("hash failed")
-            return 0
-
-    with pytest.raises(KeyError, match="hash failed"):
-        collectiondict(frozenset, [("key", 1), ("key", BadHash())])
+    message = "hash failed"
+    with pytest.raises(KeyError, match=message):
+        collectiondict(frozenset, [("key", 1), ("key", BadHash(message))])
 
 
 @pytest.mark.parametrize("clct", [list, set, Counter, tuple, frozenset])
 def test_key_hash_keyerror_propagates(clct: type[t.Any]) -> None:
-    class BadHash:
-        failed = False
-
-        def __hash__(self) -> int:
-            if not self.failed:
-                self.failed = True
-                raise KeyError("key hash failed")
-            return 0
-
-    with pytest.raises(KeyError, match="key hash failed"):
-        collectiondict(clct, [(BadHash(), 1)])
+    message = "key hash failed"
+    with pytest.raises(KeyError, match=message):
+        collectiondict(clct, [(BadHash(message), 1)])
 
 
 @given(
