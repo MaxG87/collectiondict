@@ -153,7 +153,7 @@ def test_to_collectiondict_for_reordering_robust_collections(
 
 @given(
     stream=hu.valid_streams(),
-    invalid_clct=st.sampled_from([dict, deque]),
+    invalid_clct=st.sampled_from([dict, deque, dict[int, int], deque[int]]),
 )
 def test_breaks_for_invalid_collections(
     stream: list[tuple[_KeyT, _ValueT]], invalid_clct: type[t.Any]
@@ -162,15 +162,15 @@ def test_breaks_for_invalid_collections(
         collectiondict(invalid_clct, stream)
 
 
-@given(
-    stream=hu.valid_streams(),
-    invalid_clct=hu.generic_aliases(),
-)
-def test_breaks_for_generic_aliases(
-    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: type[t.Any]
+@given(stream=hu.valid_streams(), clct=hu.generic_aliases())
+def test_collectiondict_for_generic_aliases(
+    stream: list[tuple[_KeyT, _ValueT]], clct: type[t.Any]
 ) -> None:
-    with pytest.raises((AssertionError, TypeError)):
-        collectiondict(invalid_clct, stream)
+    origin = t.get_origin(clct)
+    assert origin is not None
+    result = collectiondict(clct, stream)
+    assert result == collectiondict(origin, stream)
+    assert all(isinstance(values, origin) for values in result.values())
 
 
 def test_breaks_for_unhashable_values_with_sets() -> None:
