@@ -106,10 +106,11 @@ def _collectiondict_for_counter(
 ) -> dict[_KeyT, Counter[_HashableValueT]]:
     ret: dict[_KeyT, Counter[_HashableValueT]] = {}
     for key, val in iterable:
-        try:
-            ret[key][val] += 1
-        except KeyError:
+        values = ret.get(key)
+        if values is None:
             ret[key] = clct([val])
+        else:
+            values[val] += 1
     return ret
 
 
@@ -119,10 +120,11 @@ def _collectiondict_for_lists(
 ) -> dict[_KeyT, list[_ValueT]]:
     ret: dict[_KeyT, list[_ValueT]] = {}
     for key, val in iterable:
-        try:
-            ret[key].append(val)
-        except KeyError:
+        values = ret.get(key)
+        if values is None:
             ret[key] = clct([val])
+        else:
+            values.append(val)
     return ret
 
 
@@ -132,10 +134,11 @@ def _collectiondict_for_sets(
 ) -> dict[_KeyT, set[_HashableValueT]]:
     ret: dict[_KeyT, set[_HashableValueT]] = {}
     for key, val in iterable:
-        try:
-            ret[key].add(val)
-        except KeyError:
+        values = ret.get(key)
+        if values is None:
             ret[key] = clct([val])
+        else:
+            values.add(val)
     return ret
 
 
@@ -145,10 +148,11 @@ def _collectiondict_for_frozensets(
 ) -> dict[_KeyT, frozenset[_HashableValueT]]:
     ret: dict[_KeyT, set[_HashableValueT]] = {}
     for key, val in iterable:
-        try:
-            ret[key].add(val)
-        except KeyError:
+        values = ret.get(key)
+        if values is None:
             ret[key] = {val}
+        else:
+            values.add(val)
     return {key: clct(values) for key, values in ret.items()}
 
 
@@ -158,8 +162,9 @@ def _collectiondict_for_tuple(
 ) -> dict[_KeyT, tuple[_ValueT, ...]]:
     ret: dict[_KeyT, list[_ValueT]] = {}
     for key, val in iterable:
-        try:
-            ret[key].append(val)
-        except KeyError:
+        values = ret.get(key)
+        if values is None:
             ret[key] = [val]
+        else:
+            values.append(val)
     return {key: clct(values) for key, values in ret.items()}
