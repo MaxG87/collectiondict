@@ -6,6 +6,15 @@ from collectiondict import collectiondict
 from tests import custom_classes as cc
 
 
+def test_type_inference_for_generic_aliases() -> None:
+    data = [("a", 1), ("a", 2)]
+    assert_type(collectiondict(list[int], data), dict[str, list[int]])
+    assert_type(collectiondict(set[int], data), dict[str, set[int]])
+    assert_type(collectiondict(tuple[int, ...], data), dict[str, tuple[int, ...]])
+    assert_type(collectiondict(frozenset[int], data), dict[str, frozenset[int]])
+    assert_type(collectiondict(Counter[int], data), dict[str, Counter[int]])
+
+
 def test_type_inference_for_list() -> None:
     test_data = [("a", 1), ("b", 2), ("c", 3)]
     clct = t.cast(type[list[int]], list)

@@ -43,14 +43,15 @@ def valid_hashing_collections() -> st.SearchStrategy[type[t.Any]]:
 def generic_aliases() -> st.SearchStrategy[type[t.Any]]:
     return st.sampled_from(
         [
-            list[bool],
             list[int],
-            list[str],
-            set[bool],
-            set[float],
             set[int],
-            tuple[bool, ...],
+            frozenset[int],
             tuple[int, ...],
-            tuple[str, ...],
+            Counter[int],
+            cc.MyCounter[int],
+            cc.MyFrozenset[int],
+            cc.MyList[int],
+            cc.MySet[int],
+            cc.MyTuple[int],
         ]
     )

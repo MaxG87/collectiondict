@@ -75,10 +75,8 @@ def reverse_multimapping(
     >>> reverse_multimapping(set, {1: "abc", 2: "bcd", 3: "a"})
     {'a': {1, 3}, 'b': {1, 2}, 'c': {1, 2}, 'd': {2}}
 
-    Usage using `frozenset` and a cast to have the best type inference:
-    >>> import typing as t
-    >>> clct = t.cast(type[frozenset[int]], frozenset)
-    >>> reverse_multimapping(clct, {1: [13, 37], 2: [13, 42], 3: [42]})
+    Pass `frozenset[int]` to collect integer keys in frozen sets.
+    >>> reverse_multimapping(frozenset[int], {1: [13, 37], 2: [13, 42], 3: [42]})
     {13: frozenset({1, 2}), 37: frozenset({1}), 42: frozenset({2, 3})}
     """
 

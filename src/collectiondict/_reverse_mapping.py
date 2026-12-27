@@ -73,10 +73,8 @@ def reverse_mapping(
     >>> reverse_mapping(set, {1: "foobar", 2: "blablubb", 3: "foobar"})
     {'foobar': {1, 3}, 'blablubb': {2}}
 
-    Usage using `frozenset` and a cast to have the best type inference:
-    >>> import typing as t
-    >>> clct = t.cast(type[frozenset[int]], frozenset)
-    >>> reverse_mapping(clct, {1: "foobar", 2: "blablubb", 3: "foobar"})
+    Pass `frozenset[int]` to collect integer keys in frozen sets.
+    >>> reverse_mapping(frozenset[int], {1: "foobar", 2: "blablubb", 3: "foobar"})
     {'foobar': frozenset({1, 3}), 'blablubb': frozenset({2})}
     """
 

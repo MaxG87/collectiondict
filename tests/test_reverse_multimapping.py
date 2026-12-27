@@ -84,15 +84,13 @@ def test_breaks_for_invalid_collections(
         reverse_multimapping(invalid_clct, mapping)
 
 
-@given(
-    mapping=valid_mappings(),
-    invalid_clct=hu.generic_aliases(),
-)
-def test_breaks_for_generic_aliases(
-    mapping: dict[int, list[int]], invalid_clct: type[t.Any]
+@given(mapping=valid_mappings(), clct=hu.generic_aliases())
+def test_reverse_multimapping_for_generic_aliases(
+    mapping: dict[int, list[int]], clct: type[t.Any]
 ) -> None:
-    with pytest.raises((AssertionError, TypeError)):
-        reverse_multimapping(invalid_clct, mapping)
+    origin = t.get_origin(clct)
+    assert origin is not None
+    assert reverse_multimapping(clct, mapping) == reverse_multimapping(origin, mapping)
 
 
 def test_breaks_for_unhashable_values() -> None:

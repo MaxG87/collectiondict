@@ -4,6 +4,7 @@ from collections import Counter
 _KeyT = t.TypeVar("_KeyT", bound=t.Hashable)
 _ValueT = t.TypeVar("_ValueT")
 _HashableValueT = t.TypeVar("_HashableValueT", bound=t.Hashable)
+_CollectionT = t.TypeVar("_CollectionT")
 
 # TODO Currently, the type annotations are not perfect. Due to the limited
 # nature of Python's type annotations, it is not possible to specify the correct
@@ -74,10 +75,8 @@ def collectiondict(
     >>> collectiondict(set, [("a", 1), ("b", 2), ("a", 3)])
     {'a': {1, 3}, 'b': {2}}
 
-    Usage using `frozenset` and a cast to have the best type inference:
-    >>> import typing as t
-    >>> clct = t.cast(type[frozenset[int]], frozenset)
-    >>> collectiondict(clct, [("a", 1), ("b", 2), ("a", 3)])
+    Pass `frozenset[int]` to collect integer values in frozen sets.
+    >>> collectiondict(frozenset[int], [("a", 1), ("b", 2), ("a", 3)])
     {'a': frozenset({1, 3}), 'b': frozenset({2})}
 
     Scenario that might exceed memory:
@@ -86,6 +85,7 @@ def collectiondict(
     {'0': {0, 1, 2}, '1': {0, 1, 2}}
     """
 
+    clct = _resolve_collection_type(clct)
     if issubclass(clct, Counter):
         return _collectiondict_for_counter(clct, iterable)
     elif issubclass(clct, list):
@@ -98,6 +98,12 @@ def collectiondict(
         return _collectiondict_for_tuple(clct, iterable)
     else:
         t.assert_never(clct)
+
+
+def _resolve_collection_type(clct: type[_CollectionT]) -> type[_CollectionT]:
+    # issubclass needs the class behind a generic alias such as list[int].
+    origin: type[_CollectionT] | None = t.get_origin(clct)
+    return clct if origin is None else origin
 
 
 def _collectiondict_for_counter(

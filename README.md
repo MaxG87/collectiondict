@@ -16,9 +16,9 @@ the correct return type for the custom classes. Thus, custom classes are
 supported but the return type is inferred to be the parent class (e.g. `set`),
 as opposed to be the class passed in (e.g. `class MySet(set)`).
 
-In order to have the best type inference, it is recommended to **cast** `clct_t`
-to specify the value type. Passing a specialised collection class is **not**
-supported currently. The examples show how to use a cast.
+For more precise type inference, pass a specialised collection such as
+`list[int]` or `tuple[str, ...]` directly. The type arguments guide static
+type checkers. At runtime, the functions use the underlying collection class.
 
 ## collectiondict
 
@@ -41,12 +41,10 @@ Simple usage using `set`:
     >>> collectiondict(set, [("a", 1), ("b", 2), ("a", 3)])
     {'a': {1, 3}, 'b': {2}}
 
-Usage using `frozenset` and a cast to have the best type inference:
+Pass `frozenset[int]` to collect integer values in frozen sets.
 
-    >>> import typing as t
     >>> from collectiondict import collectiondict
-    >>> clct = t.cast(type[frozenset[int]], frozenset)
-    >>> collectiondict(clct, [("a", 1), ("b", 2), ("a", 3)])
+    >>> collectiondict(frozenset[int], [("a", 1), ("b", 2), ("a", 3)])
     {'a': frozenset({1, 3}), 'b': frozenset({2})}
 
 Scenario that might exceed memory:
@@ -68,12 +66,10 @@ Simple usage using `set`:
     >>> reverse_mapping(set, {1: "foobar", 2: "blablubb", 3: "foobar"})
     {'foobar': {1, 3}, 'blablubb': {2}}
 
-Usage using `frozenset` and a cast to have the best type inference:
+Pass `frozenset[int]` to collect integer keys in frozen sets.
 
-    >>> import typing as t
     >>> from collectiondict import reverse_mapping
-    >>> clct = t.cast(type[frozenset[int]], frozenset)
-    >>> reverse_mapping(clct, {1: "foobar", 2: "blablubb", 3: "foobar"})
+    >>> reverse_mapping(frozenset[int], {1: "foobar", 2: "blablubb", 3: "foobar"})
     {'foobar': frozenset({1, 3}), 'blablubb': frozenset({2})}
 
 ## reverse_multimapping
@@ -88,12 +84,10 @@ Simple usage using `set`:
     >>> reverse_multimapping(set, {1: "abc", 2: "bcd", 3: "a"})
     {'a': {1, 3}, 'b': {1, 2}, 'c': {1, 2}, 'd': {2}}
 
-Usage using `frozenset` and a cast to have the best type inference:
+Pass `frozenset[int]` to collect integer keys in frozen sets.
 
-    >>> import typing as t
     >>> from collectiondict import reverse_multimapping
-    >>> clct = t.cast(type[frozenset[int]], frozenset)
-    >>> reverse_multimapping(clct, {1: [13, 37], 2: [13, 42], 3: [42]})
+    >>> reverse_multimapping(frozenset[int], {1: [13, 37], 2: [13, 42], 3: [42]})
     {13: frozenset({1, 2}), 37: frozenset({1}), 42: frozenset({2, 3})}
 
 Since `reverse_multimapping` preserves associations in both directions, there is
