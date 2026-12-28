@@ -80,6 +80,14 @@ def reverse_multimapping(
     {13: frozenset({1, 2}), 37: frozenset({1}), 42: frozenset({2, 3})}
     """
 
-    return collectiondict(
-        clct, ((v, k) for k, values in mapping.items() for v in values)
-    )
+    return collectiondict(clct, _swapped_items(mapping))
+
+
+def _swapped_items(
+    mapping: t.Mapping[_KeyT, t.Iterable[_HashableValueT]],
+) -> t.Iterator[tuple[_HashableValueT, _KeyT]]:
+    # A generator function, unlike a generator expression, does not call
+    # `mapping.items()` before `collectiondict` has validated `clct`.
+    for key, values in mapping.items():
+        for value in values:
+            yield value, key

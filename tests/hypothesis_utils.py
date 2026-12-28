@@ -1,5 +1,5 @@
 import typing as t
-from collections import Counter
+from collections import Counter, OrderedDict, deque
 
 from hypothesis import strategies as st
 
@@ -55,3 +55,22 @@ def generic_aliases() -> st.SearchStrategy[type[t.Any]]:
             cc.MyTuple[int],
         ]
     )
+
+
+def invalid_collections() -> st.SearchStrategy[t.Any]:
+    return st.sampled_from(
+        [
+            dict,
+            deque,
+            OrderedDict,
+            str,
+            dict[int, int],
+            deque[int],
+            int | str,
+            t.Literal["set"],
+        ]
+    )
+
+
+def non_class_collections() -> st.SearchStrategy[object]:
+    return st.sampled_from([None, 42, "set", set(), [], (), Counter()])

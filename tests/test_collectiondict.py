@@ -1,3 +1,4 @@
+import re
 import typing as t
 from collections import Counter, deque
 from dataclasses import dataclass, field
@@ -41,6 +42,20 @@ class KeyErrorSet(set[int]):
 class KeyErrorCounter(Counter[int]):
     def __getitem__(self, key: int) -> int:
         raise KeyError("counter lookup failed")
+
+
+class BadRepr:
+    def __repr__(self) -> str:
+        raise RuntimeError("repr failed")
+
+
+class BadReprMeta(type):
+    def __repr__(cls) -> str:
+        raise RuntimeError("repr failed")
+
+
+class BadReprClass(metaclass=BadReprMeta):
+    pass
 
 
 @pytest.mark.parametrize("clct", [KeyErrorList, KeyErrorSet, KeyErrorCounter])
@@ -153,13 +168,70 @@ def test_to_collectiondict_for_reordering_robust_collections(
 
 @given(
     stream=hu.valid_streams(),
-    invalid_clct=st.sampled_from([dict, deque, dict[int, int], deque[int]]),
+    invalid_clct=hu.invalid_collections() | hu.non_class_collections(),
 )
 def test_breaks_for_invalid_collections(
-    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: type[t.Any]
+    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: t.Any
 ) -> None:
-    with pytest.raises(AssertionError):
+    with pytest.raises(TypeError, match=re.escape(repr(invalid_clct))):
         collectiondict(invalid_clct, stream)
+
+
+@pytest.mark.parametrize(
+    ("invalid_clct", "expected_message"),
+    [
+        (
+            dict,
+            (
+                "clct must be Counter, frozenset, list, set or tuple, a subclass of"
+                " one of these, or a parameterised form such as list[int], but got"
+                " <class 'dict'>"
+            ),
+        ),
+        (deque[int], "but got collections.deque[int]"),
+        (t.Literal["set"], "but got typing.Literal['set']"),
+        (set(), "but got set() (an instance of set, not a class)"),
+        ("set", "but got 'set' (an instance of str, not a class)"),
+        (None, "but got None (an instance of NoneType, not a class)"),
+    ],
+)
+def test_invalid_collection_error_message(
+    invalid_clct: t.Any, expected_message: str
+) -> None:
+    with pytest.raises(TypeError) as excinfo:
+        collectiondict(invalid_clct, [("key", 1)])
+    assert expected_message in str(excinfo.value)
+
+
+@pytest.mark.parametrize(
+    ("invalid_clct", "expected_message"),
+    [
+        (
+            BadRepr(),
+            (
+                "but got <unprintable BadRepr object> (an instance of BadRepr, not"
+                " a class)"
+            ),
+        ),
+        (BadReprClass, "but got <unprintable BadReprMeta object>"),
+    ],
+)
+def test_invalid_collection_error_message_survives_failing_repr(
+    invalid_clct: t.Any, expected_message: str
+) -> None:
+    with pytest.raises(TypeError) as excinfo:
+        collectiondict(invalid_clct, [("key", 1)])
+    assert expected_message in str(excinfo.value)
+
+
+@given(invalid_clct=hu.invalid_collections() | hu.non_class_collections())
+def test_invalid_collection_is_rejected_before_consuming_iterable(
+    invalid_clct: t.Any,
+) -> None:
+    stream = iter([("key", 1)])
+    with pytest.raises(TypeError):
+        collectiondict(invalid_clct, stream)
+    assert next(stream) == ("key", 1)
 
 
 @given(stream=hu.valid_streams(), clct=hu.generic_aliases())

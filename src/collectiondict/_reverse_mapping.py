@@ -78,4 +78,13 @@ def reverse_mapping(
     {'foobar': frozenset({1, 3}), 'blablubb': frozenset({2})}
     """
 
-    return collectiondict(clct, ((v, k) for k, v in mapping.items()))
+    return collectiondict(clct, _swapped_items(mapping))
+
+
+def _swapped_items(
+    mapping: t.Mapping[_KeyT, _HashableValueT],
+) -> t.Iterator[tuple[_HashableValueT, _KeyT]]:
+    # A generator function, unlike a generator expression, does not call
+    # `mapping.items()` before `collectiondict` has validated `clct`.
+    for key, value in mapping.items():
+        yield value, key

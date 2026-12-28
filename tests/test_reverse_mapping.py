@@ -1,5 +1,6 @@
+import re
 import typing as t
-from collections import Counter, deque
+from collections import Counter
 from itertools import groupby
 
 import pytest
@@ -57,13 +58,35 @@ def test_reverse_mapping_for_reordering_robust_collections(
 
 @given(
     mapping=valid_mappings(),
-    invalid_clct=st.sampled_from([dict, deque]),
+    invalid_clct=hu.invalid_collections() | hu.non_class_collections(),
 )
 def test_breaks_for_invalid_collections(
-    mapping: dict[int, int], invalid_clct: type[t.Any]
+    mapping: dict[int, int], invalid_clct: t.Any
 ) -> None:
-    with pytest.raises(AssertionError):
+    with pytest.raises(TypeError, match=re.escape(repr(invalid_clct))):
         reverse_mapping(invalid_clct, mapping)
+
+
+@given(invalid_clct=hu.invalid_collections() | hu.non_class_collections())
+def test_invalid_collection_is_rejected_before_reading_mapping(
+    invalid_clct: t.Any,
+) -> None:
+    mapping: cc.ItemsSpyMapping[int, int] = cc.ItemsSpyMapping({1: 2})
+    with pytest.raises(TypeError, match=re.escape(repr(invalid_clct))):
+        reverse_mapping(invalid_clct, mapping)
+    assert mapping.items_calls == 0
+
+
+def test_invalid_collection_is_reported_before_invalid_mapping() -> None:
+    with pytest.raises(TypeError, match=re.escape("but got <class 'dict'>")):
+        reverse_mapping(dict, [1, 2])  # type: ignore[call-overload]
+
+
+@pytest.mark.parametrize("clct", [list, set, Counter, tuple, frozenset])
+def test_items_keyerror_propagates(clct: type[t.Any]) -> None:
+    mapping: cc.KeyErrorItemsMapping[int, int] = cc.KeyErrorItemsMapping({1: 2})
+    with pytest.raises(KeyError, match="items failed"):
+        reverse_mapping(clct, mapping)
 
 
 @given(mapping=valid_mappings(), clct=hu.generic_aliases())

@@ -6,6 +6,8 @@ _ValueT = t.TypeVar("_ValueT")
 _HashableValueT = t.TypeVar("_HashableValueT", bound=t.Hashable)
 _CollectionT = t.TypeVar("_CollectionT")
 
+_SUPPORTED_COLLECTIONS = (Counter, frozenset, list, set, tuple)
+
 # TODO Currently, the type annotations are not perfect. Due to the limited
 # nature of Python's type annotations, it is not possible to specify the correct
 # return type for the custom classes. Thus, custom classes are supported but the
@@ -96,14 +98,42 @@ def collectiondict(
         return _collectiondict_for_frozensets(clct, iterable)
     elif issubclass(clct, tuple):
         return _collectiondict_for_tuple(clct, iterable)
-    else:
+    else:  # pragma: nocover
+        # Unreachable: _resolve_collection_type rejects unsupported collections.
+        # Kept so that type checkers verify the dispatch is exhaustive.
         t.assert_never(clct)
 
 
 def _resolve_collection_type(clct: type[_CollectionT]) -> type[_CollectionT]:
     # issubclass needs the class behind a generic alias such as list[int].
     origin: type[_CollectionT] | None = t.get_origin(clct)
-    return clct if origin is None else origin
+    resolved = clct if origin is None else origin
+    if not _is_supported_collection(resolved):
+        raise TypeError(_unsupported_collection_message(clct))
+    return resolved
+
+
+def _is_supported_collection(clct: object) -> bool:
+    return isinstance(clct, type) and issubclass(clct, _SUPPORTED_COLLECTIONS)
+
+
+def _unsupported_collection_message(clct: object) -> str:
+    received = _safe_repr(clct)
+    if not isinstance(clct, type) and t.get_origin(clct) is None:
+        received += f" (an instance of {type(clct).__name__}, not a class)"
+    return (
+        "clct must be Counter, frozenset, list, set or tuple, a subclass of one of"
+        f" these, or a parameterised form such as list[int], but got {received}"
+    )
+
+
+def _safe_repr(obj: object) -> str:
+    # Only used while building the error message, so that a broken __repr__
+    # or an int too large to print cannot hide the actual TypeError.
+    try:
+        return repr(obj)
+    except Exception:
+        return f"<unprintable {type(obj).__name__} object>"
 
 
 def _collectiondict_for_counter(
