@@ -98,7 +98,7 @@ def collectiondict(
         return _collectiondict_for_frozensets(clct, iterable)
     elif issubclass(clct, tuple):
         return _collectiondict_for_tuple(clct, iterable)
-    else:  # pragma: nocover
+    else:
         # Unreachable: _resolve_collection_type rejects unsupported collections.
         # Kept so that type checkers verify the dispatch is exhaustive.
         t.assert_never(clct)
