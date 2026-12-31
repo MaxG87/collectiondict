@@ -84,7 +84,11 @@ def reverse_mapping(
 def _swapped_items(
     mapping: t.Mapping[_KeyT, _HashableValueT],
 ) -> t.Iterator[tuple[_HashableValueT, _KeyT]]:
-    # A generator function, unlike a generator expression, does not call
-    # `mapping.items()` before `collectiondict` has validated `clct`.
+    """
+    Return (value, key) pairs for each (key, value) pair in mapping
+
+    Apart from giving the concept a name, this function is necessary to avoid calling
+    `mapping.items()` before `collectiondict` has validated `clct`.
+    """
     for key, value in mapping.items():
         yield value, key
