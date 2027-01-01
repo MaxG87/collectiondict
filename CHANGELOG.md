@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/MaxG87/collectiondict/compare/v1.1.0...v1.1.1) (2027-01-01)
+
+
+### Dependencies
+
+* Bump all transitive dependencies ([76e5b16](https://github.com/MaxG87/collectiondict/commit/76e5b16094a9250826e8c9355d34fa687a8fef19))
+
 ## [1.1.0](https://github.com/MaxG87/collectiondict/compare/v1.0.0...v1.1.0) (2027-01-01)
 
 
