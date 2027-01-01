@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.1.0](https://github.com/MaxG87/collectiondict/compare/v1.0.0...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* accept parameterised collection types such as list[int] ([d98e8db](https://github.com/MaxG87/collectiondict/commit/d98e8dbb02f6b153a78c42cdd3e2ba76167096cb))
+* accept parameterised collection types such as list[int] ([ef36011](https://github.com/MaxG87/collectiondict/commit/ef360115bb40084b3febf7c72e7722ba81dbd6f1))
+
+
+### Bug Fixes
+
+* **ci:** Update release-please workflow ([0cc98a3](https://github.com/MaxG87/collectiondict/commit/0cc98a3ba4f341c7c6662f7518c139a44b2c2c33))
+* **docs:** Fix minor typo ([fd42f92](https://github.com/MaxG87/collectiondict/commit/fd42f921bcb7c70fd97523cae9c6f580b1209463))
+
+
+### Performance Improvements
+
+* avoid quadratic frozenset aggregation ([d77dd2c](https://github.com/MaxG87/collectiondict/commit/d77dd2c3b00872e6045ed4eb73a4ce8b7d92f3a1))
+* avoid quadratic tuple aggregation ([0640462](https://github.com/MaxG87/collectiondict/commit/0640462077f7af28489e93b58658bf3de62e7a07))
+
+
+### Dependencies
+
+* Bump minimum Python version to 3.11 ([dd4b532](https://github.com/MaxG87/collectiondict/commit/dd4b532e1d82cf238abd39c507b94b3c3782e7fb))
+* **dev:** Bump all development dependencies ([9ca5cb2](https://github.com/MaxG87/collectiondict/commit/9ca5cb213126b34604803bc18cb0090d694c02a6))
+* **dev:** Drop pynvim ([afbf0ff](https://github.com/MaxG87/collectiondict/commit/afbf0ff133b80cbe4b9069dc7a070320ed6c3eb1))
+
+
+### Documentation
+
+* qualify multimapping roundtrip ([831a5d2](https://github.com/MaxG87/collectiondict/commit/831a5d23bded1b706bb6b4f6373e33bc9ad1a86f))
+
 ## [1.0.0](https://github.com/MaxG87/collectiondict/compare/v0.5.0...v1.0.0) (2025-02-16)
 
 
