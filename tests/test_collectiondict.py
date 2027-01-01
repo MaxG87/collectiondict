@@ -183,7 +183,7 @@ def test_breaks_for_invalid_collections(
         (
             dict,
             (
-                "clct must be Counter, frozenset, list, set or tuple, a subclass of"
+                "clct must be Counter, frozenset, list, set, or tuple, a subclass of"
                 " one of these, or a parameterised form such as list[int], but got"
                 " <class 'dict'>"
             ),
@@ -198,9 +198,8 @@ def test_breaks_for_invalid_collections(
 def test_invalid_collection_error_message(
     invalid_clct: t.Any, expected_message: str
 ) -> None:
-    with pytest.raises(TypeError) as excinfo:
+    with pytest.raises(TypeError, match=re.escape(expected_message)):
         collectiondict(invalid_clct, [("key", 1)])
-    assert expected_message in str(excinfo.value)
 
 
 @pytest.mark.parametrize(

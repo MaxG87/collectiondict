@@ -122,7 +122,7 @@ def _unsupported_collection_message(clct: object) -> str:
     if not isinstance(clct, type) and t.get_origin(clct) is None:
         received += f" (an instance of {type(clct).__name__}, not a class)"
     return (
-        "clct must be Counter, frozenset, list, set or tuple, a subclass of one of"
+        "clct must be Counter, frozenset, list, set, or tuple, a subclass of one of"
         f" these, or a parameterised form such as list[int], but got {received}"
     )
 
