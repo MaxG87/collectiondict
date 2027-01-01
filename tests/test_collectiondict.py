@@ -178,26 +178,22 @@ def test_breaks_for_invalid_collections(
 
 
 @pytest.mark.parametrize(
-    ("invalid_clct", "expected_message"),
+    "invalid_clct,but_got",
     [
-        (
-            dict,
-            (
-                "clct must be Counter, frozenset, list, set, or tuple, a subclass of"
-                " one of these, or a parameterised form such as list[int], but got"
-                " <class 'dict'>"
-            ),
-        ),
-        (deque[int], "but got collections.deque[int]"),
-        (t.Literal["set"], "but got typing.Literal['set']"),
-        (set(), "but got set() (an instance of set, not a class)"),
-        ("set", "but got 'set' (an instance of str, not a class)"),
-        (None, "but got None (an instance of NoneType, not a class)"),
+        (dict, "<class 'dict'>"),
+        (deque[int], "collections.deque[int]"),
+        (t.Literal["set"], "typing.Literal['set']"),
+        (set(), "set() (an instance of set, not a class)"),
+        ("set", "'set' (an instance of str, not a class)"),
+        (None, "None (an instance of NoneType, not a class)"),
     ],
 )
-def test_invalid_collection_error_message(
-    invalid_clct: t.Any, expected_message: str
-) -> None:
+def test_invalid_collection_error_message(invalid_clct: t.Any, but_got: str) -> None:
+    expected_message_base = (
+        "clct must be Counter, frozenset, list, set, or tuple, a subclass of one of"
+        " these, or a parameterised form such as list[int], but got"
+    )
+    expected_message = f"{expected_message_base} {but_got}"
     with pytest.raises(TypeError, match=re.escape(expected_message)):
         collectiondict(invalid_clct, [("key", 1)])
 
