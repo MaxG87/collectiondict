@@ -219,14 +219,18 @@ def test_invalid_collection_error_message_survives_failing_repr(
     assert expected_message in str(excinfo.value)
 
 
-@given(invalid_clct=hu.invalid_collections() | hu.non_class_collections())
+@given(
+    expected_tuple=st.tuples(st.text(), st.integers()),
+    invalid_clct=hu.invalid_collections() | hu.non_class_collections(),
+)
 def test_invalid_collection_is_rejected_before_consuming_iterable(
+    expected_tuple: tuple[str, int],
     invalid_clct: t.Any,
 ) -> None:
-    stream = iter([("key", 1)])
+    stream = iter([expected_tuple])
     with pytest.raises(TypeError):
         collectiondict(invalid_clct, stream)
-    assert next(stream) == ("key", 1)
+    assert next(stream) == expected_tuple
 
 
 @given(stream=hu.valid_streams(), clct=hu.generic_aliases())
