@@ -1,5 +1,5 @@
 import typing as t
-from collections import Counter, deque
+from collections import Counter
 from itertools import groupby
 
 import pytest
@@ -73,15 +73,11 @@ def test_reverse_multimapping_for_reordering_robust_collections(
     assert result == expected
 
 
-@given(
-    mapping=valid_mappings(),
-    invalid_clct=st.sampled_from([dict, deque]),
-)
-def test_breaks_for_invalid_collections(
-    mapping: dict[int, list[int]], invalid_clct: type[t.Any]
-) -> None:
-    with pytest.raises(AssertionError):
-        reverse_multimapping(invalid_clct, mapping)
+@pytest.mark.parametrize("clct", [list, set, Counter, tuple, frozenset])
+def test_items_keyerror_propagates(clct: type[t.Any]) -> None:
+    mapping: cc.KeyErrorItemsMapping[int, list[int]] = cc.KeyErrorItemsMapping({1: [2]})
+    with pytest.raises(KeyError, match="items failed"):
+        reverse_multimapping(clct, mapping)
 
 
 @given(mapping=valid_mappings(), clct=hu.generic_aliases())

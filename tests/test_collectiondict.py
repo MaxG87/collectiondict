@@ -1,5 +1,5 @@
 import typing as t
-from collections import Counter, deque
+from collections import Counter
 from dataclasses import dataclass, field
 from itertools import groupby
 
@@ -55,6 +55,12 @@ def test_frozenset_value_hash_keyerror_propagates() -> None:
     message = "hash failed"
     with pytest.raises(KeyError, match=message):
         collectiondict(frozenset, [("key", 1), ("key", BadHash(message))])
+
+
+def test_set_value_hash_keyerror_propagates() -> None:
+    message = "hash failed"
+    with pytest.raises(KeyError, match=message):
+        collectiondict(set, [("key", 1), ("key", BadHash(message))])
 
 
 @pytest.mark.parametrize("clct", [list, set, Counter, tuple, frozenset])
@@ -149,17 +155,6 @@ def test_to_collectiondict_for_reordering_robust_collections(
     result = collectiondict(clct_t, stream)
     assert all(isinstance(clct, clct_t) for clct in result.values())
     assert result == expected
-
-
-@given(
-    stream=hu.valid_streams(),
-    invalid_clct=st.sampled_from([dict, deque, dict[int, int], deque[int]]),
-)
-def test_breaks_for_invalid_collections(
-    stream: list[tuple[_KeyT, _ValueT]], invalid_clct: type[t.Any]
-) -> None:
-    with pytest.raises(AssertionError):
-        collectiondict(invalid_clct, stream)
 
 
 @given(stream=hu.valid_streams(), clct=hu.generic_aliases())

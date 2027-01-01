@@ -103,7 +103,8 @@ def collectiondict(
 def _resolve_collection_type(clct: type[_CollectionT]) -> type[_CollectionT]:
     # issubclass needs the class behind a generic alias such as list[int].
     origin: type[_CollectionT] | None = t.get_origin(clct)
-    return clct if origin is None else origin
+    resolved = clct if origin is None else origin
+    return resolved
 
 
 def _collectiondict_for_counter(
